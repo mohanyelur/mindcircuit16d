@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fb-deploy
+  labels:
+    app: fb-deploy
+    env: prod
+spec:
+  selector:
+    matchLabels:
+      app: fb
+  replicas: 3
+  template:
+    metadata:
+      name: fb-pod
+      labels:
+        app: fb
+    spec:
+      containers:
+        - name: fb-container
+          image: mohany9/myrepo:httpd
